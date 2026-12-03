@@ -286,8 +286,10 @@ export function onAddPlace() {
     // one-day event: a new place is most likely another place the same day
     if (programme.size === 1) {
         const day = [...programme.values()][0];
-        day.entries.push({ place: block.dataset.placeKey, time: defaultTime() });
-        renderProgramme();
+        if (!day.entries.some(e => e.place === block.dataset.placeKey)) {
+            day.entries.push({ place: block.dataset.placeKey, time: defaultTime() });
+            renderProgramme();
+        }
     }
     block.querySelector(".place-name").focus();
 }
@@ -303,7 +305,6 @@ export function removePlace(btn) {
 /* rebuild the programme for the current dates and places; it is only shown for several days or places */
 export function refreshProgramme() {
     const wasShown = !programmeContainer.hidden;
-    console.log("wasShown:", wasShown);
     if (wasShown) {
         readProgrammeFromDom();
     } else if (entriesCount() <= 1) {
@@ -314,23 +315,30 @@ export function refreshProgramme() {
     const dates = rangeDates();
     const keys = placeKeys();
     const time = defaultTime();
+    // if a one-day event's date is changed, carry its entries over to the new date
+    const carriedDay = dates.length === 1 && programme.size === 1 && !programme.has(dates[0])
+        ? [...programme.values()][0]
+        : null;
     const next = new Map();
     dates.forEach(date => {
-        const day = programme.get(date) ?? { removed: false, entries: [] };
+        const day = programme.get(date) ?? carriedDay ?? { removed: false, entries: [] };
         day.entries = day.entries.filter(e => keys.includes(e.place));
-        if (day.entries.length === 0) day.entries.push({ place: keys[0], time });
+        if (day.entries.length === 0) {
+            // on a one-day event, every place must be scheduled on that day
+            const initialPlaces = dates.length === 1 ? keys : [keys[0]];
+            initialPlaces.forEach(place => day.entries.push({ place, time }));
+        }
         next.set(date, day);
     });
     if (dates.length === 1) next.get(dates[0]).removed = false;
     programme = next;
 
-    const shown = dates.length > 1;
+    const shown = dates.length > 1 || (dates.length === 1 && keys.length > 1);
     if (wasShown && !shown && dates.length) {
         startTimeInput.value = programme.get(dates[0]).entries[0].time;
     }
     // Close when first displayed or when returning to a simple event.
     // Keep the user's open/closed choice during programme updates.
-    console.log("shown:", shown);
     if (!wasShown) toggleProgramme(false);
     programmeContainer.hidden = !shown;
     startTimeContainer.hidden = shown;
