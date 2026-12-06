@@ -1,11 +1,11 @@
 console.log("executing:", "events.js");
 
 import { openEventModal, openShareModal
-} from "../global/modal.js?v=b6b93da7.bdc282da";
+} from "../global/modal.js?v=af90be25.15e29de0";
 
 import { renderOptionBtn, renderSection,
          renderDots, renderEventSuggestion
-} from "./renderevents.js?v=b6b93da7.bdc282da";
+} from "./renderevents.js?v=af90be25.15e29de0";
 
 /* === VARIABLES === */
 const hash = window.location.hash.substring(1);

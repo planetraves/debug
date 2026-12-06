@@ -1,8 +1,8 @@
 import {
     resetPassword
-} from "./account_reset_pwd.js?v=b6b93da7.bdc282da";
+} from "./account_reset_pwd.js?v=af90be25.15e29de0";
 
-import {closeModal} from "../global/modal.js?v=b6b93da7.bdc282da";
+import {closeModal} from "../global/modal.js?v=af90be25.15e29de0";
 
 async function handleClick(el) {
     switch (el.dataset.action) {

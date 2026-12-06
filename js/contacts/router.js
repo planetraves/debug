@@ -1,11 +1,11 @@
 import { 
     closeModal, openConfirmModal, confirm,
     setConfirmBtnState
-} from "../global/modal.js?v=b6b93da7.bdc282da";
+} from "../global/modal.js?v=af90be25.15e29de0";
 
 import { 
     selectTeamTile, closeTeamTiles, teamTileFocusout
-} from "./contacts.js?v=b6b93da7.bdc282da";
+} from "./contacts.js?v=af90be25.15e29de0";
 
 const teamList = document.getElementById("team-list");
 

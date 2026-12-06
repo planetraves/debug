@@ -1,10 +1,10 @@
 import {
     sendRequestPro, goBack, setSendBtnState, onFieldEdited
-} from "./request_pro.js?v=b6b93da7.bdc282da";
+} from "./request_pro.js?v=af90be25.15e29de0";
 
 import {
     closeModal
-} from "../global/modal.js?v=b6b93da7.bdc282da";
+} from "../global/modal.js?v=af90be25.15e29de0";
 
 async function handleClick(el) {
     switch (el.dataset.action) {

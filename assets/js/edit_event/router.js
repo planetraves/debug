@@ -2,25 +2,25 @@ import {
     closeModal, openConfirmModal, confirm,
     setConfirmBtnState, openAgeHelpModal, openTagHelpModal, openEndDateHelpModal, openCategoryHelpModal,
     openPublicationCharterModal
-} from "../global/modal.js?v=b6b93da7.bdc282da";
+} from "../global/modal.js?v=af90be25.15e29de0";
 
 import { 
     priceChanged, handleImageChoice, removeImage, formatPhoneInput, toggleCategory, onFieldEdited, searchCreator,
     updateEndDateBounds, validateEndDate, onAddPlace, removePlace, onPlaceNameEdited, refreshProgramme,
     toggleProgrammeDay, addProgrammeEntry, removeProgrammeEntry, toggleProgramme, clearEndDate
-} from "../global/eventform.js?v=b6b93da7.bdc282da"
+} from "../global/eventform.js?v=af90be25.15e29de0"
 
 import { 
     addTag, removeLastTag
-} from "../global/tags.js?v=b6b93da7.bdc282da"
+} from "../global/tags.js?v=af90be25.15e29de0"
 
 import { 
     searchAddress, selectAddress, hideAddressSuggestions
-} from "../global/address.js?v=b6b93da7.bdc282da"
+} from "../global/address.js?v=af90be25.15e29de0"
 
 import { 
     editEvent, goBack
-} from "./edit_event.js?v=b6b93da7.bdc282da"
+} from "./edit_event.js?v=af90be25.15e29de0"
 
 /* === LOCAL FUNCTIONS === */
 async function handleClick(el, e) {
