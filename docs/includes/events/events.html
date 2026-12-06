@@ -14,29 +14,27 @@
                 </span>
                 <section id="area-options" class="filter-options area"></section>
             </div>
-            <div class="filter-age">
+            <!-- grid: titles on the first row, age inputs and free switch aligned on the second -->
+            <div class="filter-row">
                 <span class="filter-title">
                     Age du public ?
                     <span class="material-symbols-outlined" data-action="open-age-help" aria-label="Aide : âge du public">help</span>
                 </span>
+                <label class="filter-title" for="filter-free">Gratuit / prix libre</label>
                 <div class="age-inputs">
                     <div class="age-field">
-                        <input type="text" name="filter-min-age" class="age-input round" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Age min." autocomplete="off" data-input-type="filter-age" />
+                        <input type="text" name="filter-min-age" class="age-input round" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="min." autocomplete="off" data-input-type="filter-age" />
                         <span class="age-suffix">an(s)</span>
                     </div>
                     <span class="age-sep">–</span>
                     <div class="age-field">
-                        <input type="text" name="filter-max-age" class="age-input round" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="Age max." autocomplete="off" data-input-type="filter-age" />
+                        <input type="text" name="filter-max-age" class="age-input round" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="max." autocomplete="off" data-input-type="filter-age" />
                         <span class="age-suffix">an(s)</span>
                     </div>
                 </div>
+                <input id="filter-free" name="filter-free" class="free-switch" type="checkbox" role="switch" aria-label="Gratuit ou prix libre seulement" data-input-type="filter-switch" />
             </div>
-            <hr class="filter-line">
-            <label class="filter-switch pico">
-                <input name="filter-free" type="checkbox" role="switch" data-input-type="filter-switch" />
-                <span >Gratuit/prix libre seulement</span>
-            </label>
-            
+
             <section id="event-search" class="autocomplete">
                 <input
                     type="text"

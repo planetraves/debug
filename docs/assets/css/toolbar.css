@@ -5,10 +5,15 @@
    ============================================================ */
 
 .toolbar {
+    /* single spacing unit: top/bottom padding and the space between every toolbar row */
+    --toolbar-gap: 0.5rem;
     container-type: inline-size;
     position: sticky;
+    display: flex;
+    flex-direction: column;
+    gap: var(--toolbar-gap);
     background-color: var(--primary-fg);
-    padding: 0.4rem;
+    padding: var(--toolbar-gap) 0.4rem;
     /* z-index: 300; */
     flex-shrink: 0;
     border-bottom: 1px solid var(--primary-subtext);
@@ -23,7 +28,7 @@
     flex-direction: row;
     align-content: space-between;
     align-items: center;
-    padding: 0.4rem 0 0;
+    padding: 0;
     width: 100%;
 }
 
@@ -206,7 +211,7 @@
 
 .md-typeset hr.filter-line {
     padding: 0;
-    margin: 0.2rem 0 0.2rem 0;
+    margin: 0;
 }
 
 .filter-options {
@@ -236,33 +241,78 @@
 }
 
 
-.filter-switch {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    /* margin-top: 0.2rem; */
-    padding-left: 0.4rem;
-    font-size: 0.65rem;
-    color: var(--primary-subtext);
-}
-
-.filter-switch input {
-    font-size: 0.7rem;
-}
-
 .filter-area {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
 }
 
-.filter-age {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+/* age (stretches) + free switch (fits its title) */
+.filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.4rem;
+    row-gap: 0.2rem;
+}
+
+/* price column hugs the right edge, like the other filter controls */
+.filter-row label.filter-title {
+    justify-self: end;
+    padding: 0 0.4rem 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.free-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    justify-self: end;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 1.6rem;
+    margin: 0;
     padding: 0;
-    padding-top: 0.2rem;
-    /* padding-left: 0.4rem; */
+    border: none;
+    border-radius: 999px;
+    background: var(--primary-subtext--lighter);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.free-switch::before {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.free-switch:checked {
+    background: var(--primary-text);
+}
+
+.free-switch:checked::before {
+    transform: translateX(1.4rem);
+}
+
+.free-switch:focus-visible {
+    outline: 2px solid var(--primary-subtext);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .free-switch,
+    .free-switch::before {
+        transition: none;
+    }
 }
 
 .age-inputs {
@@ -410,8 +460,8 @@
 
 
 .cat-filters {
-    margin: 0 0 0.3rem 0;
-    padding: 0.2rem 0 0 0;
+    margin: 0;
+    padding: 0;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -421,12 +471,16 @@
 
 .more-filters {
     margin: 0;
-    padding: 0.2rem 0 0 0;
+    padding: 0;
     position: relative;
     display: flex;
     flex-direction: column;
     background-color: var(--primary-fg);
-    gap: 0.2rem;
+    gap: var(--toolbar-gap);
+}
+
+.more-filters .autocomplete {
+    padding: 0;
 }
 
 .more-filters.hidden {
@@ -628,6 +682,7 @@
 @media screen and (min-width: 70em) {
     .toolbar {
         padding-inline: 1.2rem;
+        row-gap: 0;
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         grid-template-areas:
@@ -678,9 +733,9 @@
         flex-direction: row;
         align-items: flex-end;
         gap: 1.2rem;
-        padding: 0.4rem 0 0;
+        padding: var(--toolbar-gap) 0 0;
         border-top: 1px solid var(--primary-subtext);
-        margin-top: 0.4rem;
+        margin-top: var(--toolbar-gap);
     }
 
     .more-filters hr.filter-line {
@@ -691,14 +746,8 @@
         flex: 3 1 0;
     }
 
-    .filter-age {
-        flex: 2 1 0;
-        padding-top: 0;
-    }
-
-    .filter-switch {
-        flex: 0 0 auto;
-        padding-bottom: 0.3rem;
+    .filter-row {
+        flex: 3 1 0;
     }
 
     .more-filters .autocomplete {
