@@ -1,6 +1,6 @@
 console.log("executing:", "account_reset_pwd.js");
 
-import {openErrorModal, openSuccessModal} from "../global/modal.js?v=af90be25.15e29de0";
+import {openErrorModal, openSuccessModal} from "../global/modal.js?v=03edd7a0.6b1767d6";
 
 /* === VARIABLES === */
 const resetPwdForm = document.getElementById("reset-pwd-form");

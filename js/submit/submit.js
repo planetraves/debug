@@ -1,7 +1,7 @@
 console.log("executing:", "submit.js");
 
-import { openErrorModal, openSuccessModal, openPublicationCharterModal } from "../global/modal.js?v=af90be25.15e29de0";
-import { initEventForm, getEventFormPayload, uploadImageFile, loadProfiles, setCreatorFields } from "../global/eventform.js?v=af90be25.15e29de0";
+import { openErrorModal, openSuccessModal, openPublicationCharterModal } from "../global/modal.js?v=03edd7a0.6b1767d6";
+import { initEventForm, getEventFormPayload, uploadImageFile, loadProfiles, setCreatorFields } from "../global/eventform.js?v=03edd7a0.6b1767d6";
 
 /* === VARIABLES === */
 const loading = document.getElementById("loading-screen");

@@ -1,6 +1,6 @@
 console.log("executing:", "account.js");
 
-import {openProfileModal, openEventModal, openErrorModal, openSuccessModal, openUpdateRoleModal, openShareModal} from "../global/modal.js?v=af90be25.15e29de0";
+import {openProfileModal, openEventModal, openErrorModal, openSuccessModal, openUpdateRoleModal, openShareModal} from "../global/modal.js?v=03edd7a0.6b1767d6";
 
 /* === VARIABLES === */
 const hash = window.location.hash.substring(1);
@@ -29,6 +29,7 @@ const superAdminSection = document.getElementById("super-admin-section");
 const statUsers = document.getElementById("stat-users");
 const statEvents = document.getElementById("stat-events");
 const statVisitors = document.getElementById("stat-visitors");
+const statVisitorsMonth = document.getElementById("stat-visitors-month");
 
 const updateRoleForm = document.getElementById("update-role-form");
 const updateProfileForm = document.getElementById("update-profile-form");
@@ -305,10 +306,12 @@ async function getStats() {
         .select("*", { count: "exact", head: true });
     statEvents.innerText = eventsCount ?? "-";
 
-    // average unique visitors per month, computed in the DB (a plain select is capped at 1000 rows)
-    const { data: avgVisitors, error: visitsError } = await window.supabaseClient.rpc("visit_stats");
+    // visitor stats computed in the DB (a plain select is capped at 1000 rows):
+    // avg_per_month covers completed months from 2026-10 up to last month; current_month is this month only
+    const { data: visitStats, error: visitsError } = await window.supabaseClient.rpc("visit_stats");
     if (visitsError) console.warn("visit_stats failed:", visitsError);
-    statVisitors.innerText = visitsError ? "-" : (avgVisitors ?? 0);
+    statVisitors.innerText = visitsError ? "-" : (visitStats?.avg_per_month ?? 0);
+    statVisitorsMonth.innerText = visitsError ? "-" : (visitStats?.current_month ?? 0);
 }
 
 export async function showAccount(user, profile) {
